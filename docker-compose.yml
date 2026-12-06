@@ -53,7 +53,7 @@ x-init-ollama: &init-ollama
   entrypoint: /bin/sh
   command:
     - "-c"
-    - "sleep 3; OLLAMA_HOST=ollama:11434 ollama pull qwen2.5:7b-instruct-q4_K_M; OLLAMA_HOST=ollama:11434 ollama pull nomic-embed-text"
+    - "sleep 3; OLLAMA_HOST=ollama:11434 ollama pull qwen3.8:latest; OLLAMA_HOST=ollama:11434 ollama pull nomic-embed-text; OLLAMA_HOST=ollama:11434 ollama pull ornith-1.5:9b"
 
 services:
   flowise:
@@ -257,7 +257,7 @@ services:
       start_period: 1s
 
   minio:
-    image: minio/minio
+    image: netvark/minio:latest
     restart: always
     entrypoint: sh
     # create the 'langfuse' bucket before starting the service
